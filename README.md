@@ -1,6 +1,6 @@
 # LapMatch
 
-Tell us what you'll do and your budget; get three laptops in stock in India, with a plain reason for each.
+Tell us what you'll do and your budget; get three laptops sold in your country, with a plain reason for each.
 
 ## The problem
 
@@ -10,7 +10,7 @@ Most buyers can't turn what they need ("video editing for college, under ₹60,0
 
 1. **Your need:** course, apps, games and budget, with no spec knowledge required.
 2. **Your spec ideas (optional):** lock in anything you already want, like 16 GB RAM.
-3. **Three picks:** laptops in stock in India, ranked by value, each with a plain reason and a shareable link.
+3. **Three picks:** laptops sold in your country, ranked by value, each with full specs and a plain reason.
 
 ## Status
 

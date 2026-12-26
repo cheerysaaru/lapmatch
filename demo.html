@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>LapMatch quiz demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="index.html">Lap<span>Match</span></a>
+  </header>
+
+  <p class="sample-bar">Early version. Prices were checked on <span id="checked-date"></span> and may have changed.</p>
+
+  <main class="quiz-main">
+    <form id="quiz" novalidate>
+      <div class="progress">
+        <span id="progress-text">Question 1 of 7</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <fieldset class="step">
+        <legend tabindex="-1">Where are you buying?</legend>
+        <p class="hint">Models and prices differ by country.</p>
+        <div class="options" id="country-options"></div>
+      </fieldset>
+
+      <fieldset class="step" hidden>
+        <legend tabindex="-1">What will you use it for?</legend>
+        <p class="hint">Pick everything that applies.</p>
+        <div class="options" id="use-options"></div>
+      </fieldset>
+
+      <fieldset class="step" hidden>
+        <legend tabindex="-1">What's your budget?</legend>
+        <p class="hint">The most you want to spend on the laptop.</p>
+        <output class="budget-value" id="budget-value" for="budget"></output>
+        <label class="sr-only" for="budget">Budget</label>
+        <input type="range" id="budget" name="budget">
+        <div class="range-ends"><span id="budget-min"></span><span id="budget-max"></span></div>
+      </fieldset>
+
+      <fieldset class="step" hidden>
+        <legend tabindex="-1">How often will you carry it?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="carry" value="daily"><span><strong>Every day</strong><small>College, office or travel</small></span></label>
+          <label class="option"><input type="radio" name="carry" value="sometimes" checked><span><strong>Sometimes</strong><small>A few times a month</small></span></label>
+          <label class="option"><input type="radio" name="carry" value="desk"><span><strong>It stays on my desk</strong><small>Weight doesn't matter</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" hidden>
+        <legend tabindex="-1">What screen size do you like?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="size" value="small"><span><strong>Small</strong><small>13 to 14 inch, easier to carry</small></span></label>
+          <label class="option"><input type="radio" name="size" value="large"><span><strong>Large</strong><small>15 to 16 inch, more room to work</small></span></label>
+          <label class="option"><input type="radio" name="size" value="any" checked><span><strong>No preference</strong><small>Pick what suits the rest</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" hidden>
+        <legend tabindex="-1">How long should it last you?</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="years" value="short"><span><strong>2 to 3 years</strong><small>I'll upgrade after that</small></span></label>
+          <label class="option"><input type="radio" name="years" value="long" checked><span><strong>4 years or more</strong><small>A full degree, for example</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="step" hidden>
+        <legend tabindex="-1">Any specs you already want?</legend>
+        <p class="hint">Optional. Leave these alone if you're not sure.</p>
+        <div class="selects">
+          <label>Memory (RAM)
+            <select name="ram"><option value="0">Not sure</option><option value="8">At least 8 GB</option><option value="16">At least 16 GB</option><option value="32">At least 32 GB</option></select>
+          </label>
+          <label>Storage (SSD)
+            <select name="ssd"><option value="0">Not sure</option><option value="512">At least 512 GB</option><option value="1024">At least 1 TB</option></select>
+          </label>
+          <label>Graphics card
+            <select name="gpu"><option value="0">Not sure</option><option value="2">I want a separate graphics card</option></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="quiz-error" id="quiz-error" role="alert"></p>
+      <div class="quiz-nav">
+        <button type="button" class="btn-quiet" id="back" hidden>Back</button>
+        <button type="submit" class="btn-main" id="next">Next</button>
+      </div>
+    </form>
+
+    <section id="results" hidden aria-labelledby="results-title"></section>
+  </main>
+
+  <script src="laptops.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
