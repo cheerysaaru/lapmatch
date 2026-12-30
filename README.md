@@ -14,12 +14,12 @@ Most buyers can't turn what they need ("video editing for college, under ₹60,0
 
 ## Status
 
-Landing page with a waitlist. Next:
+The home page (`index.html`) is a working laptop finder: 1,869 laptops from 13 brands, with prices read from makers' own shops in 14 countries, 23 to 30 December 2026. Brands with few local prices are filled in from another country (`places.js`). MSI, Gigabyte, Framework and others are not in: their shops refuse automatic reading. Most Microsoft Surface versions are missing for the same reason. Next:
 
-- [ ] Connect the waitlist form (`WAITLIST_ENDPOINT` in `main.js`)
-- [ ] Build a model database of about 150 popular laptops in India
-- [ ] Write task-to-spec rules for the top 20 apps and games
-- [ ] Build the quiz and result page
+- [ ] Connect Google sign-in (it is only pretend now, and needs a small server)
+- [ ] Add shop prices for more countries (every country can be picked; those without prices borrow a list, changed to their own currency, see `places.js`)
+- [ ] Refresh the exchange rates in `rates.js` whenever the prices are refreshed
+- [ ] Before launch, remove the preview bar and the `noindex` tag from `index.html`
 
 ## Run locally
 

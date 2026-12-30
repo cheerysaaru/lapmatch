@@ -3,91 +3,145 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LapMatch: tell us what you'll do, we'll find the laptop</title>
-  <meta name="description" content="LapMatch turns what you need a laptop for, and your budget, into three laptops sold in your country, with a plain reason for each.">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="robots" content="noindex">
+  <title>LapMatch: find the right laptop for you</title>
+  <meta name="description" content="Tell LapMatch what you'll do and your budget. It tells you which laptop to buy, and why.">
+  <meta name="theme-color" content="#090b11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Saira:wght@600;700&display=swap">
+  <link rel="stylesheet" href="find.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="logo" href="#">Lap<span>Match</span></a>
-    <a class="nav-cta" href="#waitlist">Join the waitlist</a>
+  <p class="preview-bar">Preview: Google sign-in isn't connected yet. <button type="button" id="reset">Start fresh</button></p>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="#home">LapMatch</a>
+      <nav aria-label="Main">
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="btn small" href="#find">Find my laptop</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">Laptop advice for India, without the jargon</p>
-      <h1>Tell us what you'll do.<br>We'll find the laptop.</h1>
-      <p class="lead">Say what you need it for and your budget. Add any specs you already want. LapMatch gives you three laptops sold in your country, with a plain reason for each.</p>
-
-      <div class="demo" aria-label="Example of a LapMatch request and result">
-        <div class="demo-ask">
-          <span class="demo-label">You say</span>
-          <p>"B.Tech CSE, coding plus some Valorant. Budget ₹60,000. I want 16 GB RAM."</p>
+    <div class="view" id="page-home">
+      <section class="hero">
+        <div class="wrap">
+          <h1 tabindex="-1">Tell us what you'll do. <br>We'll find the laptop.</h1>
+          <p class="lead">Answer a few questions. We check <span id="count"></span> and tell you which one to buy, and why.</p>
+          <a class="btn" href="#find">Find my laptop</a>
+          <div id="hero-laptop"></div>
+          <div class="examples"><p id="ex-label">Try an example</p><div id="examples" role="group" aria-labelledby="ex-label"></div></div>
         </div>
-        <div class="demo-answer">
-          <span class="demo-label">LapMatch says</span>
-          <ul>
-            <li><strong>Needs:</strong> 6+ core CPU, 16 GB RAM, 512 GB SSD, strong built-in graphics</li>
-            <li><strong>Skip:</strong> a separate graphics card, which Valorant doesn't need</li>
-            <li><strong>Result:</strong> three matching models with full specs and price</li>
-          </ul>
+      </section>
+
+      <section class="wrap finder" id="find">
+        <h2>Find my laptop</h2>
+        <div class="finder-grid">
+        <form id="sheet" novalidate>
+          <div class="where">
+            <label>Buying in <select name="place" id="place"></select></label>
+            <p id="borrowed" aria-live="polite"></p>
+          </div>
+
+          <div class="q" id="q-uses" role="group" aria-labelledby="t-uses">
+            <div><h3 id="t-uses">What will you use it for?</h3><p>Pick all that apply.</p></div>
+            <div><div class="tiles" id="use-options"></div><p class="error" role="alert"></p></div>
+          </div>
+
+          <div class="q" id="q-carry" role="radiogroup" aria-labelledby="t-carry">
+            <div><h3 id="t-carry">How often will you carry it?</h3></div>
+            <div><div class="tiles">
+              <label class="tile"><input type="radio" name="carry" value="daily"><span>Every day</span></label>
+              <label class="tile"><input type="radio" name="carry" value="sometimes"><span>Sometimes</span></label>
+              <label class="tile"><input type="radio" name="carry" value="desk"><span>It stays on my desk</span></label>
+            </div><p class="error" role="alert"></p></div>
+          </div>
+
+          <div class="q" id="q-size" role="radiogroup" aria-labelledby="t-size">
+            <div><h3 id="t-size">What screen size do you like?</h3></div>
+            <div><div class="tiles">
+              <label class="tile"><input type="radio" name="size" value="small"><span>Small<small>13 to 14 inch</small></span></label>
+              <label class="tile"><input type="radio" name="size" value="large"><span>Large<small>15 to 16 inch</small></span></label>
+              <label class="tile"><input type="radio" name="size" value="any"><span>No preference</span></label>
+            </div><p class="error" role="alert"></p></div>
+          </div>
+
+          <div class="q" id="q-years" role="radiogroup" aria-labelledby="t-years">
+            <div><h3 id="t-years">How long should it last you?</h3></div>
+            <div><div class="tiles">
+              <label class="tile"><input type="radio" name="years" value="short"><span>2 to 3 years</span></label>
+              <label class="tile"><input type="radio" name="years" value="long"><span>4 years or more</span></label>
+            </div><p class="error" role="alert"></p></div>
+          </div>
+
+          <div class="q" id="q-brand" role="group" aria-labelledby="t-brand">
+            <div><h3 id="t-brand">Which brand do you like?</h3><p>Pick any you like, or skip this.</p></div>
+            <div class="tiles" id="brand-options"></div>
+          </div>
+
+          <div class="q" id="q-own" role="group" aria-labelledby="t-own">
+            <div><h3 id="t-own">Anything you already want?</h3><p>Optional. Type it, or tap a part to see the choices.</p></div>
+            <div>
+              <div class="suggest">
+                <input class="field" id="own" name="own" type="text" maxlength="240" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="own-list" aria-labelledby="t-own" aria-describedby="own-heard" placeholder="Example: 16 GB RAM, i5, RTX 4050">
+                <ul id="own-list" role="listbox" aria-label="Matching options" hidden></ul>
+              </div>
+              <p class="heard" id="own-heard" aria-live="polite"></p>
+              <div class="ideas" id="ideas" role="group" aria-label="Kinds of parts to choose from"></div>
+            </div>
+          </div>
+
+          <div class="q" id="q-budget" role="group" aria-labelledby="t-budget">
+            <div><h3 id="t-budget">What's your budget?</h3><p id="from"></p></div>
+            <div>
+              <label class="money"><span id="symbol" aria-hidden="true"></span><input id="budget" name="budget" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="t-budget" aria-describedby="from"></label>
+              <input type="range" id="range" aria-label="Budget slider">
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="submit">
+            <button class="btn" type="submit">Show my laptop</button>
+            <p>It's free. You sign in with Google to see the result.</p>
+          </div>
+        </form>
+        <aside class="live">
+          <div id="live-laptop"></div>
+          <p id="live-text" aria-live="polite"></p>
+        </aside>
         </div>
-      </div>
-      <p class="demo-note">Example only. Real picks come from live Indian prices once we launch.</p>
-    </section>
+      </section>
 
-    <section class="steps" aria-labelledby="how">
-      <h2 id="how">How it works</h2>
-      <ol>
-        <li>
-          <span class="step-num">1</span>
-          <h3>Tell us your need</h3>
-          <p>Your course, apps, games and budget. No spec knowledge needed.</p>
-        </li>
-        <li>
-          <span class="step-num">2</span>
-          <h3>Add your spec ideas</h3>
-          <p>Optional. Already want 16 GB RAM or a 1 TB SSD? We lock it in.</p>
-        </li>
-        <li>
-          <span class="step-num">3</span>
-          <h3>Get three laptops</h3>
-          <p>Sold in your country, ranked by value, each with full specs and a plain reason.</p>
-        </li>
-      </ol>
-    </section>
+      <section class="how" id="how">
+        <div class="wrap">
+          <h2>How it works</h2>
+          <ol>
+            <li><h3>You answer</h3><p>Your work, games, anything you already want, and your budget last. You don't need to know specs.</p></li>
+            <li><h3>We check</h3><p>We compare your answers with the processor, graphics, RAM, storage, weight and price of each laptop.</p></li>
+            <li><h3>You choose</h3><p>You get one best match and up to two more choices, with the reason, model number and specs.</p></li>
+          </ol>
+        </div>
+      </section>
+    </div>
 
-    <section class="who" aria-labelledby="who-title">
-      <h2 id="who-title">Made for</h2>
-      <div class="cards">
-        <article><h3>Students</h3><p>Coding, design or college work, on a student budget.</p></article>
-        <article><h3>Parents</h3><p>A laptop that lasts four years, explained without jargon.</p></article>
-        <article><h3>Gamers</h3><p>Name your games, get the GPU and cooling that run them.</p></article>
-        <article><h3>Creators</h3><p>Premiere, Photoshop or Blender, matched to the right specs.</p></article>
-      </div>
-    </section>
-
-    <section class="trust">
-      <h2>Our one rule</h2>
-      <p>Money never changes the ranking. If we earn from a link, we say so, and the picks stay the same.</p>
-    </section>
-
-    <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
-      <h2 id="waitlist-title">Be first to try it</h2>
-      <p>We're building the first version now. Leave your email and we'll tell you when it's live.</p>
-      <form id="waitlist-form" novalidate>
-        <label class="sr-only" for="email">Email address</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-        <button type="submit">Join the waitlist</button>
-      </form>
-      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
-    </section>
+    <div class="view wrap page" id="page-none" hidden></div>
+    <div class="view wrap page" id="page-signin" hidden></div>
+    <div class="view" id="page-result" hidden></div>
+    <div class="view" id="page-details" hidden></div>
   </main>
 
-  <footer>
-    <p>© <span id="year"></span> LapMatch</p>
+  <footer class="site-foot">
+    <div class="wrap"><a class="logo" href="#home">LapMatch</a><p>Prices were checked <span id="checked"></span> and may have changed. Exchange rates are from <span id="rates-checked"></span>.</p></div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="laptops.js"></script>
+  <script src="rates.js"></script>
+  <script src="places.js"></script>
+  <script src="parts.js"></script>
+  <script src="match.js"></script>
+  <script src="find.js"></script>
 </body>
 </html>
